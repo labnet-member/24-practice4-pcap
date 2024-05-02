@@ -4,6 +4,9 @@
 #include "util.h"
 #include "analyze.h"
 
+static int
+analyze_ip(unsigned char *data, int size);
+
 /**
  * @brief Etherヘッダフォーマット
  * 
@@ -13,6 +16,38 @@ struct ethernet_header {
     uint8_t src[6];
     uint16_t type;
 } __attribute__ ((__packed__));
+
+/**
+ * @brief IPヘッダフォーマット
+ * 
+ */
+struct ip_hdr {
+    /**
+     * 
+     * TODO: IPヘッダのフォーマットを書いてみよう！
+     * 
+     */
+    uint8_t options[0]; // 可変町のオプションが入る
+};
+
+/**
+ * @brief IPヘッダの解析を行う
+ * 
+ * @param data: パケットデータ
+ * @param size: パケットサイズ
+ * @return int 
+ */
+static int
+analyze_ip(unsigned char *data, int size)
+{
+    printf("called analyze_ip()\n");
+    /**
+     * 
+     * TODO: IPヘッダを解析する関数を書いてみよう！
+     * 
+     */
+    return 0;
+}
 
 /**
  * @brief Ethernetヘッダの解析を行う
@@ -44,6 +79,7 @@ analyze_ether(unsigned char *data, int size)
     switch(ntoh16(eh->type)){
         case  0x0800:
             fprintf(stderr,"(IP)\n");
+            analyze_ip(data + sizeof(struct ethernet_header), size - sizeof(struct ethernet_header));
             break;
         case  0x86DD:
             fprintf(stderr,"(IPv6)\n");
