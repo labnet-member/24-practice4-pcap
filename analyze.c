@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
+#include <netinet/in.h> // in_addr
+#include <arpa/inet.h>  // inet_ntop() inet_pton()
 
 #include "util.h"
 #include "analyze.h"
@@ -21,7 +23,7 @@ struct ethernet_header {
  * @brief IPヘッダフォーマット
  * 
  */
-struct ip_hdr {
+struct ip_header {
     /**
      * 
      * TODO: IPヘッダのフォーマットを書いてみよう！
