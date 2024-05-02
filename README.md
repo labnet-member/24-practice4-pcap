@@ -3,9 +3,20 @@
 ```
 $ make
 $ sudo ./pcap [device name]
-+------+-------------------------------------------------+------------------+
-| 0000 | 52 54 00 60 03 a9 1c df 0f 1d a7 42 08 00 45 00 | RT.`.......B..E. |
-| 0010 | 00 c8 13 75 40 00 40 06 a5 64 c0 a8 00 02 c0 a8 | ...u@.@..d...... |
-| 0020 | 00 04 83 2c 4e fe e1 70 fd d2 c8 ae f2 a2 80 18 | ...,N..p........ |
+--------------------------------
+ether_dhost: 1c:df:0f:1d:a7:42
+ether_shost: 52:54:00:60:03:a9
+ether_type : 800(IP)
+payload continues...
+--------------------------------
+ether_dhost: 52:54:00:60:03:a9
+ether_shost: 1c:df:0f:1d:a7:42
+ether_type : 800(IP)
+payload continues...
+--------------------------------
+ether_dhost: 1c:df:0f:1d:a7:42
+ether_shost: 52:54:00:60:03:a9
+ether_type : 800(IP)
+payload continues...
 ...
 ```

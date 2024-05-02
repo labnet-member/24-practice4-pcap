@@ -12,6 +12,7 @@
 #include  <netinet/ip.h>
 
 #include "util.h"
+#include "analyze.h"
 
 /**
  * @brief ソケットの初期化（準備）を行う関数
@@ -90,8 +91,10 @@ main(int argc, char *argv[])
             perror("read");
         }
         else{
-            // read で何かしらのデータを取得したら表示する
-            hexdump(stderr, buf, size);
+            // Ethernetヘッダの解析を行う
+            printf("--------------------------------\n");
+            analyze_ether(buf, size);
+            printf("payload continues...\n");
         }
     }
 

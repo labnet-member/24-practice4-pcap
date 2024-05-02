@@ -1,4 +1,4 @@
-OBJS=main.o util.o
+OBJS=main.o util.o analyze.o
 SRCS=$(OBJS:%.o=%.c)
 CFLAGS=-g -Wall
 LDLIBS=
