@@ -24,11 +24,17 @@ struct ethernet_header {
  * 
  */
 struct ip_header {
-    /**
-     * 
-     * TODO: IPヘッダのフォーマットを書いてみよう！
-     * 
-     */
+    uint8_t ihl:4; // 4byte単位
+    uint8_t v:4;
+    uint8_t tos;
+    uint16_t total;
+    uint16_t id;
+    uint16_t offset;
+    uint8_t ttl;
+    uint8_t protocol;
+    uint16_t sum;
+    struct in_addr src;
+    struct in_addr dst;
     uint8_t options[0]; // 可変町のオプションが入る
 };
 
@@ -42,12 +48,30 @@ struct ip_header {
 static int
 analyze_ip(unsigned char *data, int size)
 {
-    printf("called analyze_ip()\n");
-    /**
-     * 
-     * TODO: IPヘッダを解析する関数を書いてみよう！
-     * 
-     */
+    struct ip_header *iphdr;
+    char buf[80];
+
+    if (size < sizeof(struct ip_header)) {
+        fprintf(stderr, "packet too short\n");
+        return -1;
+    }
+
+    // キャスト
+    iphdr = (struct ip_header *)data;
+
+    // IPヘッダの表示
+    fprintf(stderr, "ip_v        : 0x%02x\n", iphdr->v);
+    fprintf(stderr, "ip_ihl      : 0x%02x\n", iphdr->ihl);
+    fprintf(stderr, "ip_tos      : %u\n", iphdr->tos);
+    fprintf(stderr, "ip_total    : 0x%02x\n", ntoh16(iphdr->total));
+    fprintf(stderr, "ip_id       : %u\n", ntoh16(iphdr->id));
+    fprintf(stderr, "ip_offset   : 0x%04x\n", ntoh16(iphdr->offset));
+    fprintf(stderr, "ip_ttl      : %u\n", iphdr->ttl);
+    fprintf(stderr, "ip_protocol : %u\n", iphdr->protocol);
+    fprintf(stderr, "ip_sum      : 0x%04x\n", ntoh16(iphdr->sum));
+    fprintf(stderr, "ip_src      : %s\n", inet_ntop(AF_INET, &iphdr->src, buf, sizeof(buf)));
+    fprintf(stderr, "ip_dst      : %s\n", inet_ntop(AF_INET, &iphdr->dst, buf, sizeof(buf)));
+
     return 0;
 }
 
